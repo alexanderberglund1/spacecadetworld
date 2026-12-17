@@ -6,9 +6,13 @@ footer_right: DEVLOG
 permalink: "/devlog/latest/"
 ---
 
+{% set latest = collections.devlog | first %}
+<meta http-equiv="refresh" content="0; url={{ latest.url }}">
+
 <div class="panel">
   <h2>Latest</h2>
-  <p class="small">Open the devlog index and pick the newest post.</p>
-  <p style="margin-top:16px;"><a href="/devlog/">→ devlog index</a></p>
+  <p class="small">Redirecting to the newest post…</p>
+  <p style="margin-top:16px;"><a href="{{ latest.url }}">→ {{ latest.data.title }}</a></p>
+  <p style="margin-top:10px;"><a href="/devlog/">→ devlog index</a></p>
   <p style="margin-top:10px;"><a href="/">← terminal</a></p>
 </div>
