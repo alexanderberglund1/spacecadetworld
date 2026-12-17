@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-12-17 — v0.5.0: real physics</title>
+  
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="window">
+      <div class="titlebar">
+        <div>SPACE.CADET</div>
+        <div class="dots" aria-hidden="true">
+          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+      </div>
+
+      
+<div class="panel post">
+  <h2 class="post-title">2026-12-17 — v0.5.0: real physics</h2>
+  <p class="post-meta">2026-12-17</p>
+
+  <div class="post-content">
+    <p>v0.5.0 is the biggest change to Space Cadet so far. The goal has always been a space sandbox you could use for science projects, and until now the physics underneath couldn't support that. Gravity was tuned by hand and distances were in pixels, so nothing could be compared with a real orbit.</p>
+<p>That is fixed now. Everything runs on real physics, in real units.</p>
+<p>Code: https://github.com/alexanderberglund1/kandidat-space-cadet</p>
+<h2>Real units</h2>
+<ul>
+<li>Metres, kilograms and seconds throughout, with the real gravitational constant</li>
+<li>The Sun, planets and Moon have their real masses and sizes</li>
+<li>Bodies keep a minimum size on screen so they stay visible, but collisions use their true size</li>
+<li>Zoom goes from thousands of AU across the screen down to standing on Earth's surface</li>
+</ul>
+<h2>The real Solar System</h2>
+<p>The Galaxy Demo is now the actual Solar System, starting on 1 January 2000. Planets begin exactly where they were that day, using the orbital elements NASA's Jet Propulsion Laboratory publishes. The Moon orbits Earth, and the screen shows the real date as time passes.</p>
+<p>Every body pulls on every other body. The Sun wobbles because Jupiter tugs on it, which you can see by selecting the Sun and turning on its arrows.</p>
+<h2>A better integrator</h2>
+<p>The old physics step was simple and slowly leaked energy, so orbits drifted over time. v0.5 uses leapfrog integration, the standard method for orbital simulations. Energy stays put instead of drifting.</p>
+<p>How close it gets to reality:</p>
+<ul>
+<li>Mercury, Venus, Mars and Jupiter complete their orbits within 0.05% of their real periods</li>
+<li>Total energy changes by about one part in ten billion over 12 simulated years</li>
+<li>A run comes out identical no matter how fast your computer draws frames</li>
+</ul>
+<h2>Honest time warp</h2>
+<p>Speeding up time used to make each physics step longer, which made fast orbits less accurate. Now the game takes more steps instead. If your computer can't keep up, the game tells you how fast it's actually running instead of quietly cutting corners.</p>
+<p>Speeds are named steps, from real time up to &quot;1 second = 1 year&quot;. The default is 1 second = 1 day.</p>
+<h2>A friendlier interface</h2>
+<ul>
+<li>A time bar at the top with the date and slower / pause / faster buttons</li>
+<li>Key bindings moved to a help screen (press <strong>H</strong>)</li>
+<li>Click a body and the inspector explains it in plain words: what it orbits, how long one orbit takes, and whether the orbit is stable, escaping or about to crash</li>
+<li>A <strong>Details</strong> button shows the full science readout: eccentricity, semi-major axis, energies and more</li>
+<li>Orbit previews are now exact ellipses and hyperbolas, coloured by outcome</li>
+</ul>
+<h2>Sandbox</h2>
+<ul>
+<li>Start with the real Sun and pick a body type: small rocky (like Mars), Earth-sized, or gas giant (like Jupiter)</li>
+<li>While you drag to launch, a hint says what will happen: orbit, escape, or crash</li>
+<li>Control a selected body with speed kicks and an engine that push along its direction of travel, the way real spacecraft are steered</li>
+<li>Collisions merge bodies and conserve mass and momentum</li>
+</ul>
+<h2>Known limits</h2>
+<ul>
+<li>The simulation is 2D, so tilted orbits like Pluto's are flattened</li>
+<li>No relativity, so Mercury's tiny extra drift each century is missing</li>
+<li>The Moon starts on a simplified circular orbit</li>
+</ul>
+<h2>What's next</h2>
+<p>The physics is now something you can trust. Next comes giving it purpose. The plan is spacecraft and missions: launch a probe from Earth with a fuel budget, plan your burns, and try to reach Mars, orbit the Moon, or use Jupiter for a slingshot. After that come ready-made science experiments with data you can export.</p>
+
+  </div>
+
+  <div class="post-nav">
+    <a href="/devlog/">← all devlogs</a>
+    <span>·</span>
+    <a href="/">terminal</a>
+  </div>
+</div>
+
+
+      <div class="footer">
+        <div>© <span id="year"></span> SPACE CADET</div>
+        <div>BUILD: v0.1</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
