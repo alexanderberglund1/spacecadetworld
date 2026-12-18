@@ -191,8 +191,8 @@
       printLine("Booting SPACE.CADET terminal…", "line dim");
       printLine("Type 'help' to get started.", "line dim");
       printLine("—", "line dim");
-      printLine("NEW BUILD: v0.5.0 — real physics", "line acc");
-      printLine("  Real units, the real Solar System from 1 Jan 2000, and a friendlier interface.", "line");
+      printLine("NEW BUILD: v0.6.0 — missions", "line acc");
+      printLine("  Fly a probe to the Moon and Mars, with real fuel and burns you plan yourself.", "line");
       printLine("  Type 'builds' to download it, or 'devlog' to read what changed.", "line dim");
       printLine("—", "line dim");
       focusInput();

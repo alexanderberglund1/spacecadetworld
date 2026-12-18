@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2026-12-18 — v0.6.0: missions</title>
+  
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="/assets/site.css">
+</head>
+
+<body>
+  <div class="wrap">
+    <div class="window">
+      <div class="titlebar">
+        <div>SPACE.CADET</div>
+        <div class="dots" aria-hidden="true">
+          <div class="dot"></div><div class="dot"></div><div class="dot"></div>
+        </div>
+      </div>
+
+      
+<div class="panel post">
+  <h2 class="post-title">2026-12-18 — v0.6.0: missions</h2>
+  <p class="post-meta">2026-12-18</p>
+
+  <div class="post-content">
+    <p>v0.5 made the physics real. v0.6 gives you something to do with it. You now fly a probe with a limited tank of fuel, plan your engine burns, and try to reach the Moon and Mars.</p>
+<p>Release: https://github.com/alexanderberglund1/kandidat-space-cadet/releases/tag/v0.6.0</p>
+<p>Download <strong><a href="https://github.com/alexanderberglund1/kandidat-space-cadet/releases/download/v0.6.0/Space.Cadet.exe">Space Cadet.exe</a></strong> and run it. No install needed.</p>
+<h2>Four missions</h2>
+<ul>
+<li><strong>Raise your orbit.</strong> You start 400 km above Earth and climb to 2 000 km. A good first flight.</li>
+<li><strong>Orbit the Moon.</strong> Fly 384 000 km, then brake so the Moon's gravity can catch you, like Apollo 8 did in 1968.</li>
+<li><strong>Reach Mars.</strong> Leave Earth in the launch window of April 2001 and fly past Mars more than eight months later.</li>
+<li><strong>Orbit Mars.</strong> The same trip with a bigger rocket. This time you pass low over the planet and brake hard enough to stay.</li>
+</ul>
+<h2>Planning a burn</h2>
+<p>Click anywhere on your path to plan a burn there. Choose when to fire the engine and how hard, and the new path is drawn straight away, along with how much fuel it costs. Nothing happens until you press <strong>Do this burn</strong>.</p>
+<p>If you get stuck, <strong>Suggest a burn</strong> works one out for you and explains why it helps. Every mission can be finished that way, so you can also sit back and watch how a real trip to Mars is put together.</p>
+<h2>Why you have to brake</h2>
+<p>There is no air in space to slow you down. When you reach the Moon you are moving too fast for its gravity to hold you, so without a burn you swing past and fly away again. Firing the engine against your direction of travel takes away just enough speed to stay.</p>
+<p>Mars is harder. Stopping there takes a speed change of about 2.9 km/s, compared with about 0.64 km/s at the Moon. That is why the last mission needs a bigger rocket.</p>
+<h2>Real fuel</h2>
+<p>The probe follows the rocket equation. It gets lighter as it burns fuel, so the same engine pushes it harder towards the end of a burn. Burns also take time: leaving for Mars means running the engine for more than four minutes.</p>
+<h2>What you see is what you fly</h2>
+<p>In an early version, the planned path and the actual flight were calculated separately. They drifted apart at high time speeds, and burns were missed. Now there is only one path. The game draws it, and the probe moves along it. In tests at different time speeds, the orbit around Mars ended up within about 1 km of the plan.</p>
+<h2>A new look</h2>
+<ul>
+<li>Earth, the Moon, Mars and Jupiter have pictures based on NASA maps, with real day and night sides</li>
+<li>The interface now looks like a flight console, with live height, speed, and lowest and highest point</li>
+<li>Speed is shown in both km/s and km/h, and says which body it is measured from</li>
+<li>The camera stays with the body you are looking at instead of drifting away</li>
+<li>The window can be resized, and F11 switches to full screen</li>
+</ul>
+<h2>Known limits</h2>
+<ul>
+<li>Missions start in orbit. There is no launch from the ground and no atmosphere yet</li>
+<li>You can only plan one burn at a time</li>
+<li>The simulation is 2D, so tilted orbits are flattened</li>
+<li>Earth has no clouds, and planets get blurry very close up</li>
+</ul>
+<h2>What's next</h2>
+<p>More missions: a slingshot around Jupiter, launching from the ground, and planning several burns in a row. After that come ready-made science experiments with data you can export.</p>
+
+  </div>
+
+  <div class="post-nav">
+    <a href="/devlog/">← all devlogs</a>
+    <span>·</span>
+    <a href="/">terminal</a>
+  </div>
+</div>
+
+
+      <div class="footer">
+        <div>© <span id="year"></span> SPACE CADET</div>
+        <div>BUILD: v0.1</div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    document.getElementById("year").textContent = new Date().getFullYear();
+  </script>
+</body>
+</html>
